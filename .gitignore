@@ -1,0 +1,26 @@
+# Whitelist approach: ignore everything, then re-allow source & docs.
+# This auto-ignores compiled CUDA/C++ binaries (which have no extension),
+# profiler reports (*.nsys-rep, *.sqlite, *.ncu-rep), and other build junk —
+# so you never accidentally commit a 100MB profile or a rebuilt binary.
+
+# 1) ignore everything
+*
+
+# 2) but descend into directories
+!*/
+
+# 3) and keep source + documentation
+!*.cu
+!*.cuh
+!*.cpp
+!*.cc
+!*.h
+!*.hpp
+!*.py
+!*.md
+!.gitignore
+
+# Python caches (belt-and-suspenders)
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
